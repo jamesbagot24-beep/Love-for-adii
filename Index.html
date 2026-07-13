@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for Adii</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Georgia", serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#2b5876,#4e4376,#ff758c);
+    background-size:300% 300%;
+    animation:gradient 12s ease infinite;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:20px;
+    padding:40px;
+    color:white;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.3);
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:20px;
+    color:#fff;
+    text-shadow:0 0 10px rgba(255,255,255,.6);
+}
+
+.typewriter{
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:3px solid white;
+    width:0;
+    margin:auto;
+    animation:typing 5s steps(60,end) forwards,
+              blink .8s infinite;
+    font-size:18px;
+}
+
+@keyframes typing{
+    from{width:0;}
+    to{width:100%;}
+}
+
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+.message{
+    margin-top:35px;
+    font-size:20px;
+    line-height:1.9;
+    opacity:0;
+    animation:fade 2s ease forwards;
+    animation-delay:5.3s;
+}
+
+@keyframes fade{
+    to{opacity:1;}
+}
+
+button{
+    margin-top:30px;
+    padding:14px 35px;
+    border:none;
+    border-radius:30px;
+    background:#ffffff;
+    color:#d63384;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ffe6ef;
+}
+
+#extra{
+    display:none;
+    margin-top:25px;
+    font-size:19px;
+    line-height:1.8;
+}
+
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,.5);
+    animation:float linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💖 A Letter for Adii 💖</h1>
+
+<div class="typewriter">
+With sincerity, respect, and love...
+</div>
+
+<div class="message">
+Dear <strong>Adii</strong>, ❤️<br><br>
+
+I would like to sincerely apologize for everything that has happened between us.
+If my words or actions caused you pain, I deeply regret them. 🕊️<br><br>
+
+Please know that you are someone I genuinely value and care about.
+No matter what challenges we have faced, my appreciation and affection for you remain unchanged. 🌹<br><br>
+
+Thank you for every memory we have shared. I hope that, in time, you can find it in your heart to forgive me. 🤍<br><br>
+
+<strong>With all my heart... I love you, Adii. ❤️</strong>
+</div>
+
+<button onclick="showLetter()">💌 Read My Final Words</button>
+
+<div id="extra">
+✨ Every sincere apology carries hope.<br>
+🌸 Every beautiful memory remains cherished.<br>
+❤️ And every beat of my heart still wishes you happiness.<br><br>
+
+<b>I Love You, Adii. Forever. ♾️</b>
+</div>
+
+</div>
+
+<script>
+function showLetter(){
+    document.getElementById("extra").style.display="block";
+}
+
+function hearts(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML=["❤️","🤍","💖","✨","🌸"][Math.floor(Math.random()*5)];
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },12000);
+}
+
+setInterval(hearts,500);
+</script>
+
+</body>
+</html>
